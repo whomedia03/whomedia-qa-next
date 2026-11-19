@@ -95,3 +95,7 @@ body { background:#050505; background-image:none; color:var(--ui-text); }
 .app .studio-review .studio-footer button { background:#1f2937; color:#dbeafe; border:1px solid #526079; }
 @media(max-width:800px) { .app .row-actions button,.app .panel-tabs>button { min-height:44px; min-width:44px; } }
 .app .studio-review .studio-submit-row .action-save { background:#159947; border-color:#159947; color:#fff; } .app .studio-review .studio-submit-row .action-save:disabled { background:#244d36; border-color:#416c51; color:#b2cbbb; opacity:.65; } .app .studio-review .studio-comment-footer .timecode { background:#173466; color:#bfdbfe; }
+
+.management fieldset { border:0; margin:0; padding:0; min-width:0; }
+.app .topbar .refresh-data { min-height:36px; gap:6px; padding:8px; }
+@media(max-width:800px) { .app .topbar .refresh-data { min-height:44px; min-width:44px; }.refresh-data span { display:none; }.app .topbar .online { display:none; } }

@@ -116,8 +116,8 @@ export async function handler(req: Request): Promise<Response> {
    const b = await req.json(); requireValue(safeId(b.project) && safeId(b.video) && mayAccess(claims, b.project, b.video), '이 영상에 접근할 수 없습니다.', 403);
    requireValue(await read(`videos/${b.project}/${b.video}.json`), '영상을 찾을 수 없습니다.', 404);
    requireValue(['pending', 'approved', 'changes'].includes(b.status) && Number.isFinite(b.time) && b.time >= 0 && b.time < 604800, '검수 내용을 확인해 주세요.');
-   const author = text(b.author, 60); const note = text(b.text, 4000); requireValue(!b.kind || ['decision', 'comment'].includes(b.kind), '검수 유형을 확인해 주세요.'); requireValue(author && (note || (b.kind === 'decision' && b.status !== 'changes')), '검수자 이름과 의견을 입력해 주세요.');
-   const item: Review = { id: randomUUID(), project: b.project, video: b.video, author, text: note || (b.status === 'approved' ? '승인 확정' : '검수 대기 확정'), kind: b.kind, time: b.time, timestampAttached: b.timestampAttached !== false, status: b.status, createdAt: new Date().toISOString() };
+   const author = text(b.author, 60); const note = text(b.text, 4000); requireValue(b.kind === undefined || ['decision', 'comment'].includes(b.kind), '검수 유형을 확인해 주세요.'); requireValue(author && (note || (b.kind === 'decision' && b.status !== 'changes')), '검수자 이름과 의견을 입력해 주세요.');
+   const item: Review = { id: randomUUID(), project: b.project, video: b.video, author, text: note || (b.status === 'approved' ? '승인 확정' : '검수 대기 확정'), kind: b.kind, time: b.kind === 'decision' ? 0 : b.time, timestampAttached: b.kind === 'decision' ? false : b.timestampAttached !== false, status: b.status, createdAt: new Date().toISOString() };
    await write(`reviews/${item.project}/${item.video}/${item.id}.json`, item); return json(item, 201);
   }
   if (action === 'delete' && req.method === 'POST') {

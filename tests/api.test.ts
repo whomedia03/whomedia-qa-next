@@ -76,6 +76,16 @@ test('API: 프로젝트·영상·의견·QR 발급 흐름 및 기관 격리', as
  assert.equal((await request('review', { project, video: 'vid-a', token, body: { ...decision, status: 'changes' } })).status, 400);
  assert.equal((await request('review', { project, video: 'vid-a', token, body: { ...decision, author: '' } })).status, 400);
  assert.equal((await request('review', { project, video: 'vid-a', token, body: { ...decision, kind: 'comment' } })).status, 400);
+ for (const kind of ['', null, false, 0, 'unknown']) {
+  assert.equal((await request('review', { project, video: 'vid-a', token, body: { ...body, kind } })).status, 400);
+ }
+ const normalized = await request('review', { project, video: 'vid-a', token, body: { ...decision, timestampAttached: true, time: 15 } });
+ assert.equal(normalized.status, 201); const normalizedDecision = await normalized.json();
+ assert.equal(normalizedDecision.time, 0); assert.equal(normalizedDecision.timestampAttached, false);
+ const noteResponse = await request('review', { project, video: 'vid-a', token, body: { ...body, kind: 'comment', status: 'pending' } });
+ assert.equal(noteResponse.status, 201);
+ const finalReviews = await (await request('data', { project, video: 'vid-a', token })).json();
+ const { latestStatus } = await import('../lib/review-status.ts'); assert.equal(latestStatus(finalReviews.reviews), 'approved');
  const removed = await request('delete', { admin: true, body: { project, video: 'vid-a' } }); assert.equal(removed.status, 200);
  assert.equal((await request('media', { project, video: 'vid-a', token })).status, 404);
 });
