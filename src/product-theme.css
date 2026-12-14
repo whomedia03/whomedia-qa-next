@@ -152,3 +152,35 @@ input,select,textarea,button { font-family:inherit; }
 .app .panel-tabs { height:auto; min-height:80px; }
 @media(max-width:800px) { .app .panel-tabs { min-height:0; align-items:flex-start; } .app .panel-tabs>button.action-download { margin:0; } }
 
+/* Larger title hierarchy across the workspace and reviewer screens. */
+.app .page-heading h1 { font-size:48px; line-height:1.3; letter-spacing:-1.5px; overflow-wrap:anywhere; }
+.management-heading h2 { font-size:34px; line-height:1.35; font-weight:800; }
+.management-heading h3,.manage-card h3 { font-size:26px; line-height:1.4; font-weight:750; }
+.manage-card summary strong { font-size:22px; line-height:1.5; overflow-wrap:anywhere; }
+.app .video-title strong { font-size:22px; line-height:1.45; font-weight:750; white-space:normal; overflow-wrap:anywhere; }
+.app .video-title span:last-child { min-width:0; }
+.app .panel-tabs>div { flex-wrap:wrap; }
+.app .panel-tabs>div>button { font-size:20px; font-weight:750; }
+.app .stat>div>span { font-size:18px; line-height:1.5; font-weight:650; }
+.app th { font-size:17px; font-weight:700; }
+.modal h2,.login-card h2 { font-size:34px; line-height:1.35; font-weight:800; }
+.studio-review .studio-footer h2 { font-size:26px; line-height:1.4; font-weight:800; overflow-wrap:anywhere; }
+.studio-review .studio-title-chip { font-size:18px; }
+.studio-review .studio-tabs button { font-size:18px; font-weight:750; }
+.studio-review .studio-comments-heading,.studio-review .studio-result-label,.studio-review .studio-label { font-size:18px; font-weight:700; }
+.sidebar .nav-item,.sidebar .project-item { font-size:18px; }
+.empty h3 { font-size:26px; }
+@media(max-width:1200px) and (min-width:801px) { .app .page-heading h1 { font-size:42px; } }
+@media(max-width:800px) {
+ .app .page-heading h1 { font-size:38px; line-height:1.35; }
+ .management-heading h2,.modal h2,.login-card h2 { font-size:30px; }
+ .management-heading h3,.manage-card h3 { font-size:24px; }
+ .app .video-title strong,.manage-card summary strong { font-size:21px; }
+ .app .panel-tabs>div>button { font-size:18px; padding:10px 12px; }
+ .app .stat>div>span { font-size:17px; }
+ .app .stat { gap:8px; padding:16px; }
+ .app .stat>svg { flex-shrink:0; }
+ .app .sidebar .nav-item,.app .sidebar .project-item { font-size:17px; }
+ .studio-review .studio-footer h2 { font-size:24px; }
+ .studio-review .studio-tabs button { font-size:17px; }
+}
