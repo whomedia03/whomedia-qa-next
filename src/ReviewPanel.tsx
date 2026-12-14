@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { CheckCircle2, Clock3, Copy, FileVideo, Info, LoaderCircle, MessageSquare, Pause, Play, RotateCcw, RotateCw, Send, X, XCircle } from 'lucide-react';
+import { StatusBadge } from './StatusBadge';
 import { latestStatus } from '../lib/review-status';
 import type { Data, Review } from '../lib/types';
 
@@ -92,7 +93,7 @@ export function ReviewPanel({ video, reviews, mediaUrl, onClose, onSave, onCopyL
               onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}
               onRateChange={e => setSpeed(e.currentTarget.playbackRate)}
               onError={() => setMediaError('영상 재생에 실패했습니다. 링크 유효기간과 파일 형식을 확인해 주세요.')}/>
-            <div className="studio-chips"><span className="studio-title-chip"><i/>{video.title}</span><span className={`studio-state-chip ${currentStatus}`}><Clock3 size={13}/>{statusLabels[currentStatus]}</span></div>
+            <div className="studio-chips"><span className="studio-title-chip"><i/>{video.title}</span><StatusBadge status={currentStatus} className="studio-state-chip"/></div>
           </div>
           <div className="studio-transport">
             <input className="studio-scrubber" type="range" aria-label="영상 재생 위치" min={0} max={duration || .01} step={.1} value={Math.min(time, duration || 0)} onChange={e => seek(Number(e.target.value))} disabled={!duration}/>
@@ -104,7 +105,7 @@ export function ReviewPanel({ video, reviews, mediaUrl, onClose, onSave, onCopyL
               </div>
               <output aria-label="재생 시간">{timeLabel(time)} <span>/ {timeLabel(duration)}</span></output>
             </div>
-            <div className="studio-speed-row"><span>재생 속도</span><div>{speeds.map(value => <button key={value} type="button" aria-label={`${value}배속`} aria-pressed={speed === value} className={speed === value ? 'selected' : ''} onClick={() => { if (player.current) player.current.playbackRate = value; }}>{value}×</button>)}</div></div>
+            <div className="studio-speed-row"><span>재생 속도</span><div>{speeds.map(value => <button key={value} type="button" aria-label={`${value}배속`} aria-pressed={speed === value} className={speed === value ? 'selected' : ''} onClick={() => { if (player.current) player.current.playbackRate = value; }}>{speed === value && <span aria-hidden="true">✓ </span>}{value}×</button>)}</div></div>
             {mediaError && <p className="studio-media-error" role="alert">{mediaError}</p>}
           </div>
         </div>
@@ -118,12 +119,12 @@ export function ReviewPanel({ video, reviews, mediaUrl, onClose, onSave, onCopyL
           </div>
           {tab === 'comments' ? <div id="studio-comments-panel" role="tabpanel" aria-labelledby="studio-comments-tab">
             <form onSubmit={e => { e.preventDefault(); void submit(false); }}>
-              <label className="studio-label">검수자<input ref={authorInput} name="author" value={author} onChange={e => setAuthor(e.target.value)} placeholder="검수자 이름" required maxLength={60} disabled={saving}/></label>
-              <div className="studio-result-label"><span>검수 결과</span><span className={`status ${currentStatus}`}>{statusLabels[currentStatus]}</span></div>
+              <label className="studio-label">검수자 <span className="required-marker">(필수)</span><input ref={authorInput} name="author" value={author} onChange={e => setAuthor(e.target.value)} placeholder="검수자 이름" required maxLength={60} disabled={saving}/></label>
+              <p className="a11y-form-help">결과는 아이콘과 이름으로 구분합니다. 선택한 결과를 확인 버튼으로 저장하세요.</p><div className="studio-result-label"><span>검수 결과</span><StatusBadge status={currentStatus}/></div>
               <div className="studio-status-actions" role="group" aria-label="검수 결과 선택">
-                <button type="button" className={`approved ${status === 'approved' ? 'selected' : ''}`} aria-pressed={status === 'approved'} onClick={() => { setStatus('approved'); setDecisionSelected(true); setFeedback(''); } } disabled={saving}><CheckCircle2 size={16}/>승인</button>
-                <button type="button" className={`changes ${status === 'changes' ? 'selected' : ''}`} aria-pressed={status === 'changes'} onClick={() => { setStatus('changes'); setDecisionSelected(true); setFeedback(''); } } disabled={saving}><XCircle size={16}/>거절</button>
-                <button type="button" className={`pending ${status === 'pending' ? 'selected' : ''}`} aria-pressed={status === 'pending'} onClick={() => { setStatus('pending'); setDecisionSelected(true); setFeedback(''); } } disabled={saving}><Clock3 size={16}/>대기</button>
+                <button type="button" className={`approved ${status === 'approved' ? 'selected' : ''}`} aria-pressed={status === 'approved'} onClick={() => { setStatus('approved'); setDecisionSelected(true); setFeedback(''); } } disabled={saving}><CheckCircle2 size={16}/>승인{status === 'approved' && <span className="selection-marker">선택됨</span>}</button>
+                <button type="button" className={`changes ${status === 'changes' ? 'selected' : ''}`} aria-pressed={status === 'changes'} onClick={() => { setStatus('changes'); setDecisionSelected(true); setFeedback(''); } } disabled={saving}><XCircle size={16}/>거절{status === 'changes' && <span className="selection-marker">선택됨</span>}</button>
+                <button type="button" className={`pending ${status === 'pending' ? 'selected' : ''}`} aria-pressed={status === 'pending'} onClick={() => { setStatus('pending'); setDecisionSelected(true); setFeedback(''); } } disabled={saving}><Clock3 size={16}/>대기{status === 'pending' && <span className="selection-marker">선택됨</span>}</button>
               </div>
               <div className={`decision-confirm ${status}`}><p className="studio-status-help">{decisionSelected ? `${statusLabels[status]} 선택됨 · 확인 버튼을 눌러 저장하세요.` : "결과를 선택한 뒤 확인 버튼을 누르세요."}</p><button type="button" className="primary action-confirm" disabled={saving || !decisionSelected} onClick={() => void submit(true)}>{saving ? "저장 중…" : `${statusLabels[status]} 확인`}</button></div>{feedback && <p className="studio-feedback" role="status">✓ {feedback}</p>}
               <label className="studio-label studio-note-label">검수 의견<small>{status === 'changes' && decisionSelected ? '거절 확인 시 사유를 입력해 주세요.' : '필요한 장면에서 의견을 남겨 주세요.'}</small><textarea ref={noteInput} name="note" value={note} onChange={e => setNote(e.target.value)} placeholder="예) 03:12 자막의 표현을 확인해 주세요." maxLength={4000} rows={4} disabled={saving}/></label>
@@ -132,7 +133,7 @@ export function ReviewPanel({ video, reviews, mediaUrl, onClose, onSave, onCopyL
             </form>
             <div className="studio-comments-heading">등록된 검수 의견<span>{reviews.length}</span></div>
             <div className="studio-comments">{ordered.length ? ordered.map(review => <article key={review.id}>
-              <div className="studio-comment-meta"><strong>{review.author}</strong><span className={`status ${review.status}`}>{review.kind === 'comment' ? '의견' : statusLabels[review.status]}</span></div>
+              <div className="studio-comment-meta"><strong>{review.author}</strong><StatusBadge status={review.status} comment={review.kind === "comment"}/></div>
               <p>{review.text}</p><div className="studio-comment-footer">{review.timestampAttached !== false ? <button type="button" className="timecode" onClick={() => seek(review.time)}>{timeLabel(review.time)}로 이동</button> : <span>영상 전체 의견</span>}<time dateTime={review.createdAt}>{new Date(review.createdAt).toLocaleString('ko-KR')}</time></div>
             </article>) : <div className="studio-comments-empty"><MessageSquare size={23}/><p>등록된 검수 의견이 없습니다.</p></div>}</div>
           </div> : <div id="studio-information-panel" role="tabpanel" aria-labelledby="studio-information-tab" className="studio-information">

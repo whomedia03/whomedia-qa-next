@@ -1,0 +1,44 @@
+/* Reference-driven contrast and redundant non-color cues. */
+:root { --a11y-text:#f8fafc; --a11y-muted:#cbd5e1; --a11y-input:#1f2937; --a11y-line:#94a3b8; --a11y-blue:#1d4ed8; --a11y-green:#166534; --a11y-red:#b91c1c; --a11y-yellow:#facc15; --a11y-orange:#f59e0b; --a11y-ink:#171717; }
+.app.admin-app,.app.evaluator-app,.welcome { color:var(--a11y-text); }
+.app.admin-app p,.app.evaluator-app p,.app.admin-app small,.app.evaluator-app small,.app .muted,.app .eyebrow,.app .workspace-label,.app .project-heading,.app .topbar,.app footer,.welcome p,.welcome small,.welcome footer,.welcome .subtle-note { color:var(--a11y-muted); }
+.app.admin-app input,.app.evaluator-app input,.app.admin-app textarea,.app.evaluator-app textarea,.app.admin-app select,.app.evaluator-app select,.welcome .login-card input,.app .search { color:var(--a11y-text); border-color:var(--a11y-line); }
+.app input::placeholder,.app textarea::placeholder,.welcome .login-card input::placeholder { color:#bdc9d9; opacity:1; }
+.app button.primary,.app a.primary,.welcome button.primary,.welcome a.primary,.app button.action-edit { background:var(--a11y-blue); border-color:#93c5fd; color:#fff; }
+.app button.action-save,.app button.action-download,.app a.action-download,.app .studio-review .studio-submit-row .action-save { background:var(--a11y-green); border-color:#86efac; color:#fff; }
+.app button.action-danger { background:var(--a11y-red); border-color:#fda4af; color:#fff; }
+.app button.action-share,.app .action-share.button { background:var(--a11y-orange); border-color:#fde68a; color:var(--a11y-ink); }
+.app button.action-save:hover,.app .action-download:hover { background:#14532d; color:#fff; }
+.app button.action-danger:hover { background:#991b1b; color:#fff; }
+.app button.action-share:hover { background:#fbbf24; color:#171717; }
+.app .studio-review .studio-status-actions button.selected.approved,.app .decision-confirm.approved button { background:var(--a11y-green); color:#fff; border-color:#86efac; }
+.app .studio-review .studio-status-actions button.selected.changes,.app .decision-confirm.changes button { background:var(--a11y-red); color:#fff; border-color:#fda4af; }
+.app .studio-review .studio-status-actions button.selected.pending,.app .decision-confirm.pending button { background:var(--a11y-yellow); color:var(--a11y-ink); border-color:#fef08a; }
+.app .studio-review .studio-status-actions button.selected svg { color:inherit; }
+.app .studio-review .studio-status-actions button { flex-wrap:wrap; gap:5px; padding:10px 6px; }
+.app .studio-review .studio-status-actions button.selected { border-width:3px; border-style:double; box-shadow:0 0 0 2px #111827,0 0 0 4px #f8fafc; font-weight:800; }
+.selection-marker { display:block; flex-basis:100%; font-size:12px; line-height:1.5; font-weight:800; text-decoration:underline; text-underline-offset:3px; }
+.app .status,.app .studio-state-chip { display:inline-flex; align-items:center; gap:6px; white-space:nowrap; font-weight:700; }
+.status-symbol { display:inline-flex; align-items:center; flex:none; }
+.app .status.approved,.app .studio-state-chip.approved { color:#bbf7d0; background:#103923; border:1px solid #86efac; }
+.app .status.changes,.app .studio-state-chip.changes { color:#fecdd3; background:#431b23; border:1px dashed #fda4af; }
+.app .status.pending,.app .studio-state-chip.pending { color:#fef08a; background:#332b10; border:1px dotted #fde047; }
+.app .status.comment { color:#dbeafe; background:#173466; border:1px solid #93c5fd; }
+.current-marker { display:inline-block; margin-left:auto; padding:1px 6px; border:1px solid currentColor; border-radius:4px; font-size:12px; white-space:nowrap; font-weight:700; }
+.app .project-item.selected { font-weight:800; text-decoration:underline; text-underline-offset:5px; }
+.app .sidebar .nav-item.current { text-decoration:underline; text-underline-offset:5px; }
+.app .filters button[aria-pressed=true],.app .panel-tabs button[aria-pressed=true],.app .studio-tabs button[aria-selected=true],.app .studio-review .studio-speed-row button[aria-pressed=true] { font-weight:800; text-decoration:underline; text-underline-offset:4px; border-bottom:3px solid #f8fafc; }
+.app .studio-review .studio-speed-row button.selected { background:var(--a11y-blue); color:#fff; border-color:#bfdbfe; }
+.app .studio-review .studio-seek-controls button,.app .studio-review .studio-speed-row button { border-color:#94a3b8; color:#f8fafc; }
+.app .studio-status-help,.app .studio-note-label small,.app .studio-comment-footer,.app .studio-information dt,.app .studio-comments-empty,.app .studio-playback-row output,.app .studio-playback-row output span,.app .studio-speed-row,.app .studio-footer p,.app .manage-card .muted { color:var(--a11y-muted); }
+.required-marker { font-size:13px; color:inherit; font-weight:700; }
+.a11y-form-help { font-size:13px; line-height:1.7; margin:12px 0; }
+.app .studio-review .studio-scrubber { accent-color:#93c5fd; }
+.app button:not(:disabled),.app a.button,.welcome button:not(:disabled),.welcome a.primary { opacity:1; }
+.app :focus-visible,.welcome :focus-visible { outline:3px solid #fff; outline-offset:4px; box-shadow:0 0 0 6px #111827; }
+.app .error { color:#fecdd3; background:#431b23; border:2px solid #fda4af; }
+.app .error::before { content:'⚠ '; font-weight:800; }
+.app .row-action-text { font-size:12px; }
+.app .row-actions { flex-wrap:wrap; }
+@media(max-width:800px) { .app .sidebar .project-item { max-width:100%; }.app .studio-review .studio-status-actions button { min-height:64px; }.app .row-actions button { min-height:44px; }.current-marker { margin-left:6px; } }
+@media(forced-colors:active) { .app .studio-status-actions button.selected,.app [aria-current=page],.app [aria-pressed=true],.app [aria-selected=true] { outline:3px solid Highlight; }.app .status { border-color:CanvasText; } }
