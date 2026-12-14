@@ -18,7 +18,8 @@ export async function handler(req: Request): Promise<Response> {
   const session = verify(cookie);
   const token = url.searchParams.get('token') || '';
   // A submitted review link always keeps its own scope, even in an administrator's browser.
-  const admin = session?.role === 'admin' && !token;
+  const prelaunchOpen = process.env.PRELAUNCH_OPEN_ADMIN === 'true';
+  const admin = (session?.role === 'admin' || prelaunchOpen) && !token;
   const claims = token ? verify(token) : admin ? session : null;
   const project = url.searchParams.get('p') || ''; const video = url.searchParams.get('v') || '';
   const secure = url.protocol === 'https:' ? '; Secure' : '';
@@ -26,7 +27,7 @@ export async function handler(req: Request): Promise<Response> {
    requireValue(req.headers.get('origin') === url.origin, '요청 출처를 확인할 수 없습니다.', 403);
    requireValue((req.headers.get('content-type') || '').includes('application/json'), 'JSON 요청이 필요합니다.', 415);
   }
-  if (action === 'session' && req.method === 'GET') return json({ admin });
+  if (action === 'session' && req.method === 'GET') return json({ admin, prelaunchOpen: prelaunchOpen && !token });
   if (action === 'login' && req.method === 'POST') {
    const body = await req.json(); requireValue(equal(text(body.password, 1000), process.env.ADMIN_PASSWORD!), '비밀번호를 확인해 주세요.', 401);
    return json({ admin: true }, 200, { 'Set-Cookie': `qa_session=${sign({ role: 'admin', exp: Date.now() + 8 * 3600000 })}; Path=/; HttpOnly; SameSite=Strict; Max-Age=28800${secure}` });
@@ -132,3 +133,4 @@ export async function handler(req: Request): Promise<Response> {
  }
 }
 export default { fetch: handler };
+

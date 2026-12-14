@@ -107,3 +107,21 @@ test('API: 로그아웃 쿠키와 변조 세션 처리', async () => {
  const response = await handler(new Request('https://qa.example/api?action=data', { headers: { cookie: 'qa_session=tampered' } })); assert.equal(response.status, 401);
 });
 
+test('API: 임시 바로 접속은 명시적 설정으로만 열리고 검수 링크 범위는 유지된다', async () => {
+ const previous = process.env.PRELAUNCH_OPEN_ADMIN;
+ try {
+  process.env.PRELAUNCH_OPEN_ADMIN = 'true';
+  const session = await (await request('session')).json(); assert.equal(session.admin, true); assert.equal(session.prelaunchOpen, true);
+  assert.equal((await request('data')).status, 200);
+  const created = await request('project', { body: { name: '임시 개방 점검', alias: 'open-mode-qa' } }); assert.equal(created.status, 201); const project = (await created.json()).id;
+  const shared = await (await request('share', { body: { project } })).json(); const token = new URL(shared.url).searchParams.get('token')!;
+  assert.equal((await (await request('session', { project, token })).json()).admin, false);
+  const scoped = await (await request('data', { project, token })).json(); assert.equal(scoped.projects.length, 1); assert.equal(scoped.projects[0].id, project);
+  assert.equal((await request('data', { project: 'other-project', token })).status, 401);
+  assert.equal((await request('data', { project, token: token + 'tampered' })).status, 401);
+  assert.equal((await request('project', { project, token, body: { name: 'forbidden', alias: 'forbidden' } })).status, 403);
+  const crossOrigin = await handler(new Request('https://qa.example/api?action=project', { method: 'POST', headers: { Origin: 'https://other.example', 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'forbidden', alias: 'forbidden' }) })); assert.equal(crossOrigin.status, 403);
+  process.env.PRELAUNCH_OPEN_ADMIN = 'false'; assert.equal((await request('data')).status, 401);
+ } finally { if (previous === undefined) delete process.env.PRELAUNCH_OPEN_ADMIN; else process.env.PRELAUNCH_OPEN_ADMIN = previous; }
+});
+
