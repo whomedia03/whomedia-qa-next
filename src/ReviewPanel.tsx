@@ -31,7 +31,12 @@ export function ReviewPanel({ video, reviews, mediaUrl, onClose, onSave, onCopyL
   const ordered = [...reviews].sort((a, b) => b.createdAt.localeCompare(a.createdAt) || b.id.localeCompare(a.id));
   const currentStatus = latestStatus(reviews);
   const [status, setStatus] = useState<Review['status']>(currentStatus);
-  const [tab, setTab] = useState<'comments' | 'information'>('comments');
+  const [tab, setTab] = useState<'comments' | 'history' | 'information'>('comments');
+  const [view, setView] = useState<'player' | 'review'>('player');
+  const [recordPage, setRecordPage] = useState(0);
+  const [infoPage, setInfoPage] = useState(0);
+  const records = ordered.flatMap(review => { const text = review.text || ''; const chars = Array.from(text); const parts = Array.from({ length: Math.max(1, Math.ceil(chars.length / 100)) }, (_, index) => chars.slice(index * 100, (index + 1) * 100).join('')); return parts.map((part, index) => ({ ...review, text: part, part: index + 1, parts: parts.length })); });
+  const currentPage = Math.min(recordPage, Math.max(0, records.length - 1));
   const [author, setAuthor] = useState('');
   const [note, setNote] = useState('');
   const [attachTime, setAttachTime] = useState(true);
@@ -70,7 +75,7 @@ export function ReviewPanel({ video, reviews, mediaUrl, onClose, onSave, onCopyL
     setSaving(true); onBusyChange(true); setError('');
     try {
       await onSave({ author: name, text: content, time: !decision && attachTime ? Math.floor(time) : 0, timestampAttached: !decision && attachTime, status: decision ? status : currentStatus, kind: decision ? 'decision' : 'comment' });
-      setNote(''); setDecisionSelected(false); setFeedback(decision ? `${statusLabels[status]} 결과가 저장되었습니다.` : '검수 의견이 등록되었습니다.');
+      setNote(''); setRecordPage(0); setDecisionSelected(false); setFeedback(decision ? `${statusLabels[status]} 결과가 저장되었습니다.` : '검수 의견이 등록되었습니다.');
     } catch (e) { setError((e as Error).message); }
     finally { setSaving(false); onBusyChange(false); }
   }
@@ -81,9 +86,10 @@ export function ReviewPanel({ video, reviews, mediaUrl, onClose, onSave, onCopyL
     catch { setError('링크를 복사하지 못했습니다. 브라우저의 클립보드 접근을 확인해 주세요.'); }
     finally { setCopying(false); }
   }
+  const infoItems = [['강의명', video.title], ['주차 · 차시', `${video.week}주차 · ${video.lesson}차시`], ['파일명', video.fileName], ['파일 크기', `${(video.bytes / 1024 ** 2).toFixed(1)} MB`], ['영상 길이', duration ? timeLabel(duration) : '불러오는 중'], ['강의 설명', video.description || '등록된 설명이 없습니다.'], ['등록일', new Date(video.createdAt).toLocaleDateString('ko-KR')]].flatMap(([label, value]) => { const chars = Array.from(value); const count = Math.max(1, Math.ceil(chars.length / 100)); return Array.from({length:count}, (_, index) => ({label: count > 1 ? `${label} (${index + 1}/${count})` : label, value: chars.slice(index * 100, (index + 1) * 100).join('')})); });
   return <div className="overlay review-overlay">
-    <section className="review-modal studio-review" role="dialog" aria-modal="true" aria-labelledby="studio-review-title">
-      <div className="studio-grid">
+    <section className={`review-modal studio-review view-${view}`} role="dialog" aria-modal="true" aria-labelledby="studio-review-title">
+      <header className="studio-shellbar"><strong>영상 검수</strong><nav aria-label="모바일 검수 화면"><button aria-pressed={view === 'player'} onClick={() => setView('player')}>영상</button><button aria-pressed={view === 'review'} onClick={() => setView('review')}>검수 의견</button></nav><button type="button" className="studio-close" onClick={() => { if (!saving) onClose(); }} disabled={saving} aria-label="영상 닫기"><X size={20}/></button></header><div className="studio-grid">
         <div className="studio-player">
           <div className="studio-stage">
             <video ref={player} controls playsInline preload="metadata" src={mediaUrl}
@@ -109,15 +115,16 @@ export function ReviewPanel({ video, reviews, mediaUrl, onClose, onSave, onCopyL
             {mediaError && <p className="studio-media-error" role="alert">{mediaError}</p>}
           </div>
         </div>
-        <aside className="studio-side">
+        <aside className={`studio-side subtab-${tab}`}>
           <div className="studio-side-top">
             <div className="studio-tabs" role="tablist" aria-label="검수 패널">
-              <button id="studio-comments-tab" type="button" role="tab" aria-controls="studio-comments-panel" aria-selected={tab === 'comments'} onClick={() => setTab('comments')}><MessageSquare size={14}/>검수 의견 ({reviews.length})</button>
+              <button id="studio-comments-tab" type="button" role="tab" aria-controls="studio-comments-panel" aria-selected={tab === 'comments'} onClick={() => setTab('comments')}><MessageSquare size={14}/>의견 작성</button>
+              <button id="studio-history-tab" type="button" role="tab" aria-controls="studio-comments-panel" aria-selected={tab === 'history'} onClick={() => setTab('history')}>검수 기록 ({reviews.length})</button>
               <button id="studio-information-tab" type="button" role="tab" aria-controls="studio-information-panel" aria-selected={tab === 'information'} onClick={() => setTab('information')}><Info size={14}/>강의 정보</button>
             </div>
-            <button className="studio-close" type="button" onClick={() => { if (!saving) onClose(); }} disabled={saving} aria-label="영상 닫기"><X size={20}/></button>
+
           </div>
-          {tab === 'comments' ? <div id="studio-comments-panel" role="tabpanel" aria-labelledby="studio-comments-tab">
+          {tab !== 'information' ? <div id="studio-comments-panel" role="tabpanel" aria-labelledby={tab === 'history' ? 'studio-history-tab' : 'studio-comments-tab'}>
             <form onSubmit={e => { e.preventDefault(); void submit(false); }}>
               <label className="studio-label">검수자 <span className="required-marker">(필수)</span><input ref={authorInput} name="author" value={author} onChange={e => setAuthor(e.target.value)} placeholder="검수자 이름" required maxLength={60} disabled={saving}/></label>
               <div className="studio-result-label"><span>검수 결과</span><StatusBadge status={currentStatus}/></div>
@@ -131,13 +138,13 @@ export function ReviewPanel({ video, reviews, mediaUrl, onClose, onSave, onCopyL
               <div className="studio-submit-row"><label className="studio-attach"><input type="checkbox" checked={attachTime} onChange={e => setAttachTime(e.target.checked)} disabled={saving}/>현재 재생 시점 첨부<span>{timeLabel(time)}</span></label><button type="submit" className="primary action-save" disabled={saving || !author.trim() || !note.trim()}>{saving ? <LoaderCircle size={14} className="spin"/> : <Send size={14}/>}의견 등록</button></div>
               {error && <div className="error" role="alert">{error}</div>}
             </form>
-            <div className="studio-comments-heading">등록된 검수 의견<span>{reviews.length}</span></div>
-            <div className="studio-comments">{ordered.length ? ordered.map(review => <article key={review.id}>
+            <section className="studio-records"><div className="studio-comments-heading">등록된 검수 의견<span>{reviews.length}</span></div>
+            <div className="studio-comments">{records.length ? records.slice(currentPage, currentPage + 1).map(review => <article key={`${review.id}-${review.part}`}>
               <div className="studio-comment-meta"><strong>{review.author}</strong><StatusBadge status={review.status} comment={review.kind === "comment"}/></div>
-              <p>{review.text}</p><div className="studio-comment-footer">{review.timestampAttached !== false ? <button type="button" className="timecode" onClick={() => seek(review.time)}>{timeLabel(review.time)}로 이동</button> : <span>영상 전체 의견</span>}<time dateTime={review.createdAt}>{new Date(review.createdAt).toLocaleString('ko-KR')}</time></div>
+              <p>{review.text}</p>{review.parts > 1 && <small>의견 내용 {review.part} / {review.parts}</small>}<div className="studio-comment-footer">{review.timestampAttached !== false ? <button type="button" className="timecode" onClick={() => { seek(review.time); setView('player'); }}>{timeLabel(review.time)}로 이동</button> : <span>영상 전체 의견</span>}<time dateTime={review.createdAt}>{new Date(review.createdAt).toLocaleString('ko-KR')}</time></div>
             </article>) : <div className="studio-comments-empty"><MessageSquare size={23}/><p>등록된 검수 의견이 없습니다.</p></div>}</div>
-          </div> : <div id="studio-information-panel" role="tabpanel" aria-labelledby="studio-information-tab" className="studio-information">
-            <FileVideo size={29}/><h3>강의 정보</h3><dl><dt>강의명</dt><dd>{video.title}</dd><dt>주차 · 차시</dt><dd>{video.week}주차 · {video.lesson}차시</dd><dt>파일명</dt><dd>{video.fileName}</dd><dt>파일 크기</dt><dd>{(video.bytes / 1024 ** 2).toFixed(1)} MB</dd><dt>영상 길이</dt><dd>{duration ? timeLabel(duration) : '불러오는 중'}</dd><dt>강의 설명</dt><dd>{video.description || "등록된 설명이 없습니다."}</dd><dt>등록일</dt><dd>{new Date(video.createdAt).toLocaleDateString('ko-KR')}</dd></dl>
+          <div className="record-pagination" aria-label="검수 의견 페이지"><button disabled={currentPage === 0} onClick={() => setRecordPage(p => p - 1)}>이전 의견</button><span>{records.length ? currentPage + 1 : 0} / {records.length}</span><button disabled={currentPage + 1 >= records.length} onClick={() => setRecordPage(p => p + 1)}>다음 의견</button></div></section></div> : <div id="studio-information-panel" role="tabpanel" aria-labelledby="studio-information-tab" className="studio-information">
+            <FileVideo size={29}/><h3>강의 정보</h3><dl><dt>{infoItems[infoPage]?.label}</dt><dd>{infoItems[infoPage]?.value}</dd></dl><div className="record-pagination"><button disabled={infoPage === 0} onClick={() => setInfoPage(p => p - 1)}>이전 정보</button><span>{infoPage + 1} / {infoItems.length}</span><button disabled={infoPage + 1 >= infoItems.length} onClick={() => setInfoPage(p => p + 1)}>다음 정보</button></div>
           </div>}
         </aside>
       </div>
@@ -145,3 +152,4 @@ export function ReviewPanel({ video, reviews, mediaUrl, onClose, onSave, onCopyL
     </section>
   </div>;
 }
+

@@ -1,0 +1,70 @@
+/* Visible names accompany every rail icon. */
+.app .sidebar { width:104px; padding:14px 8px; gap:8px; }
+.app .main-shell { margin-left:104px; }
+.app .sidebar .nav-item,.app .rail-home { width:86px; min-width:86px; height:72px; min-height:72px; display:flex; flex-direction:column; padding:10px 4px; gap:6px; }
+.app .rail-home { margin-bottom:10px; }
+.app .rail-label { position:static; width:auto; height:auto; padding:0; margin:0; overflow:visible; clip-path:none; white-space:normal; font-size:13px; line-height:1.3; text-align:center; font-weight:650; }
+.review-overlay { padding:20px; overflow:hidden; }
+.studio-review.review-modal { width:min(1800px,100%); height:min(960px,calc(100dvh - 40px)); max-height:calc(100dvh - 40px); overflow:hidden; display:flex; flex-direction:column; }
+.studio-shellbar { height:50px; min-height:50px; display:flex; align-items:center; justify-content:space-between; padding:8px 22px; border-bottom:1px solid #e1e5ed; gap:12px; background:#fff; }
+.studio-shellbar>strong { font-size:19px; }.studio-shellbar nav { display:none; }
+.studio-grid { flex:1; min-height:0; grid-template-columns:minmax(0,1.6fr) minmax(470px,1fr); grid-template-rows:minmax(0,1fr); overflow:hidden; }
+.studio-player { min-height:0; overflow:hidden; }.studio-stage { flex:1; aspect-ratio:auto; min-height:0; }.studio-stage video { height:100%; max-height:none; object-fit:contain; }
+.studio-transport { flex:none; margin:0; padding:14px 20px; }.studio-speed-row { margin-top:10px; padding-top:10px; }
+.studio-side { display:flex; flex-direction:column; min-height:0; overflow:hidden; padding:18px 24px; }
+.studio-side-top { flex:none; margin:0 0 12px; min-height:44px; }.studio-tabs { width:100%; }.studio-review .studio-tabs button { flex:1; font-size:16px; padding:8px; }
+#studio-comments-panel { flex:1; min-height:0; display:flex; flex-direction:column; }
+#studio-comments-panel form { flex:none; position:relative; }
+.studio-review .studio-label { margin:8px 0 0; font-size:16px; }.studio-review .studio-label input { margin-top:5px; padding:9px 12px; height:44px; font-size:17px; }
+.studio-result-label { margin:12px 0 7px; font-size:16px; }.studio-review .studio-status-actions button { min-height:42px; padding:9px; font-size:16px; }
+.studio-review .decision-confirm { margin:8px 0 12px; }.studio-review .decision-confirm button { min-height:36px; padding:7px 14px; font-size:15px; }
+.studio-review .studio-note-label { padding-top:10px; }.studio-review .studio-label textarea { height:94px; min-height:0; resize:none; margin-top:5px; padding:9px 12px; font-size:17px; line-height:1.5; }
+.studio-submit-row { margin-top:9px; flex-wrap:nowrap; }.studio-review .studio-submit-row .action-save { min-height:36px; width:auto; padding:7px 12px; }
+.studio-review .studio-feedback { position:absolute; right:0; top:0; max-width:70%; font-size:13px; padding:5px 8px; margin:0; }
+.studio-review form>.error { position:absolute; z-index:2; bottom:45px; left:0; right:0; padding:8px 12px; margin:0; font-size:13px; }
+.studio-records { display:flex; flex-direction:column; flex:1; min-height:0; overflow:hidden; margin-top:14px; }
+.studio-comments-heading { margin:0 0 8px; padding-top:10px; font-size:16px; flex:none; }
+.studio-comments { flex:1; min-height:0; max-height:none; overflow:hidden; }
+.studio-comments article { margin:0; padding:12px 14px; height:100%; display:flex; flex-direction:column; border-radius:7px; }
+.studio-comments article p { font-size:15px; line-height:1.55; margin:8px 0; flex:1; min-height:0; overflow-wrap:anywhere; }
+.studio-comment-meta { flex:none; }.studio-comment-footer { flex:none; }.studio-comments-empty { height:100%; min-height:0; }
+.record-pagination { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:8px; flex:none; font-size:13px; }
+.studio-review .record-pagination button { min-height:30px; padding:5px 9px; font-size:13px; }
+.subtab-history #studio-comments-panel form { display:none; }.subtab-history .studio-records { margin:0; }
+.studio-review .studio-footer { min-height:72px; height:72px; flex:none; padding:10px 22px; flex-direction:row; align-items:center; gap:16px; }
+.studio-review .studio-footer h2 { font-size:24px; line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }.studio-review .studio-footer p { font-size:12px; margin-top:4px; }
+.studio-review .studio-information { flex:1; min-height:0; overflow:auto; padding:8px 0; }
+@media(min-width:801px) and (max-height:820px) {
+ .studio-review .studio-side { padding:12px 18px; }.studio-side-top { margin-bottom:6px; }.studio-review .studio-label { margin-top:5px; }.studio-review .studio-label textarea { height:74px; }.studio-review .studio-note-label { padding-top:6px; }
+ .subtab-comments .studio-records { display:none; }.studio-review .studio-footer { height:60px; min-height:60px; }
+}
+@media(max-width:1100px) and (min-width:801px) { .studio-grid { grid-template-columns:minmax(0,1.2fr) minmax(390px,1fr); }.studio-review .studio-tabs button { font-size:14px; }.studio-side { padding:14px; } }
+@media(max-width:800px) {
+ .app .sidebar { width:100%; height:70px; padding:4px 6px; gap:2px; }.app .main-shell { margin:0; height:calc(100dvh - 70px); }
+ .app .sidebar .nav-item,.app .rail-home { width:auto; min-width:48px; height:60px; min-height:60px; padding:5px 3px; gap:4px; flex:1; margin:0; border-radius:7px; }.app .rail-label { font-size:11px; white-space:nowrap; }
+ .review-overlay { padding:0; }.studio-review.review-modal { width:100%; height:100dvh; max-height:100dvh; border:0; border-radius:0; }
+ .studio-shellbar { min-height:52px; height:52px; padding:8px 12px; }.studio-shellbar>strong { display:none; }.studio-shellbar nav { display:flex; flex:1; gap:5px; background:#eef0f7; border-radius:7px; padding:3px; }.studio-shellbar nav button { min-height:32px; flex:1; font-size:15px; padding:4px 10px; background:transparent; border:0; }.studio-shellbar nav button[aria-pressed=true] { background:#fff; color:#343dbd; }
+ .studio-grid { display:flex; flex-direction:column; }.studio-player,.studio-side { flex:1; height:100%; min-height:0; }.view-player .studio-side,.view-review .studio-player { display:none; }
+ .studio-side { border:0; padding:12px 14px; }.studio-side-top { min-height:40px; margin:0 0 8px; }.studio-review .studio-tabs button { font-size:14px; min-height:36px; padding:6px; gap:4px; }.studio-review .studio-tabs button svg { display:none; }
+ .studio-stage { aspect-ratio:auto; }.studio-transport { padding:12px 14px; }.studio-review .studio-speed-row button { min-height:32px; padding:5px 7px; font-size:12px; }.studio-speed-row { gap:8px; }.studio-speed-row>span { font-size:11px; }.studio-playback-row { flex-wrap:nowrap; }.studio-playback-row output { font-size:11px; }
+ .studio-review .studio-label { font-size:15px; margin-top:8px; }.studio-review .studio-label input { height:42px; }.studio-review .studio-label textarea { height:clamp(80px,18dvh,160px); font-size:17px; }
+ .studio-review .studio-status-actions button { font-size:15px; min-height:40px; padding:8px; }.studio-review .studio-result-label { font-size:15px; margin-top:12px; }.studio-review .decision-confirm { margin:8px 0 10px; }
+ .studio-review .studio-note-label small { display:inline; margin:0 0 0 8px; font-size:12px; }
+ .studio-submit-row { flex-wrap:wrap; gap:8px; }.studio-review .studio-attach { font-size:11px; }.studio-review .studio-submit-row .action-save { min-height:36px; font-size:14px; }
+ .subtab-comments .studio-records { display:none; }.subtab-history .studio-records { display:flex; }.studio-review .studio-comments article { padding:14px; }.studio-comments article p { font-size:16px; line-height:1.7; }
+ .studio-review .studio-footer { height:58px; min-height:58px; padding:8px 14px; gap:10px; }.studio-review .studio-footer h2 { font-size:18px; }.studio-review .studio-footer p { display:none; }.studio-review .studio-footer button { font-size:12px; padding:6px 8px; min-height:34px; }
+ .studio-review .studio-feedback { top:0; max-width:70%; font-size:12px; }
+}
+@media(max-width:800px) and (max-height:700px) {
+ .studio-shellbar { height:46px; min-height:46px; }.studio-side { padding:8px 12px; }.studio-side-top { margin-bottom:4px; min-height:36px; }.studio-review .studio-tabs button { font-size:12px; padding:5px; min-height:30px; }
+ .studio-review .studio-label { margin-top:5px; font-size:14px; }.studio-review .studio-label input { height:36px; padding:5px 9px; margin-top:3px; }.studio-review .studio-result-label { margin-top:7px; margin-bottom:5px; }.studio-review .studio-status-actions button { min-height:34px; padding:5px; font-size:14px; }.studio-review .decision-confirm { margin:5px 0; }.studio-review .decision-confirm button { min-height:30px; padding:4px 10px; }.studio-review .studio-note-label { padding-top:5px; }.studio-review .studio-label textarea { height:70px; margin-top:3px; padding:6px 9px; }.studio-submit-row { margin-top:6px; gap:5px; }.studio-review .studio-footer { height:48px; min-height:48px; }.studio-review .studio-footer h2 { font-size:16px; }
+ .app.screen-videos .toolbar,.app.screen-reviews .toolbar { height:72px; min-height:72px; max-height:72px; }
+}
+.app .studio-review .studio-status-actions button.selected.pending,.app .studio-review .studio-status-actions button.selected.pending svg { color:#171717; background-color:#facc15; }
+.studio-review .studio-information { display:flex; flex-direction:column; overflow:hidden; }
+.studio-information dl { flex:1; min-height:0; display:block; margin:0; }.studio-information dt { margin-bottom:12px; font-weight:700; }.studio-information dd { font-size:17px; line-height:1.7; }
+.studio-comments article>small { flex:none; display:block; margin:0 0 7px; font-size:12px; }
+.mobile-menu-name { display:none; }
+@media(min-width:801px) { .app .sidebar .nav-item,.app .rail-home { height:80px; min-height:80px; padding-top:8px; padding-bottom:8px; } }
+@media(max-width:800px) { .desktop-menu-name { display:none; }.mobile-menu-name { display:inline; } }
+
