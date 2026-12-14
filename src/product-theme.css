@@ -148,3 +148,7 @@ body { font-family:"Pretendard Variable",Pretendard,system-ui,sans-serif; line-h
 input,select,textarea,button { font-family:inherit; }
 .sidebar .project-item { white-space:normal; overflow-wrap:anywhere; }
 
+/* Let larger controls and wrapped mobile actions determine the tab height. */
+.app .panel-tabs { height:auto; min-height:80px; }
+@media(max-width:800px) { .app .panel-tabs { min-height:0; align-items:flex-start; } .app .panel-tabs>button.action-download { margin:0; } }
+
