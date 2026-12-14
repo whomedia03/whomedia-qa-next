@@ -184,3 +184,8 @@ input,select,textarea,button { font-family:inherit; }
  .studio-review .studio-footer h2 { font-size:24px; }
  .studio-review .studio-tabs button { font-size:17px; }
 }
+/* Keep the sign-in screen focused on account access. */
+.welcome .welcome-grid { grid-template-columns:minmax(0,480px); justify-content:center; gap:0; min-height:calc(100dvh - 220px); padding:48px 0; }
+.welcome .welcome-nav>span,.welcome>footer { display:none; }
+@media(max-width:800px) { .welcome .welcome-grid { min-height:calc(100dvh - 160px); padding:28px 0; } }
+
