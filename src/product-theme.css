@@ -141,3 +141,4 @@ td { padding:23px 24px; font-size:13px; color:#536176; border-bottom:1px solid #
 .row-actions .row-action-text { color:inherit; }
 .studio-review .studio-label input::placeholder,.studio-review .studio-label textarea::placeholder { color:#65748a; opacity:1; }
 .studio-state-chip.approved svg,.studio-state-chip.pending svg,.studio-state-chip.changes svg { color:inherit; }
+.panel-tabs>button.action-download { border-radius:8px; } .sidebar nav { scrollbar-width:thin; scrollbar-color:#647995 #111b2c; }
