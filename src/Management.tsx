@@ -12,7 +12,7 @@ export function Management({ project, videos, request, reload, onNotice, onBusyC
  if (!project) return <p>프로젝트를 먼저 등록해 주세요.</p>;
  const filtered = videos.filter(v => `${v.title} ${v.fileName}`.toLowerCase().includes(query.toLowerCase()));
  return <section className="management" aria-label="프로젝트 및 영상 관리">
-  <div className="management-heading"><h2>프로젝트·영상 관리</h2><p>기관 정보와 강의 정보를 관리합니다. 설명은 검수자에게도 공개됩니다.</p></div>
+
   {saved && <p className="studio-feedback" role="status">{saved}</p>}{error && <p className="error" role="alert">{error}</p>}
   <form className="manage-card" onSubmit={e => { e.preventDefault(); void save('update-project', e.currentTarget); }}>
    <fieldset disabled={busy}><h3>프로젝트 정보</h3><label>프로젝트명<input name="name" defaultValue={project.name} required maxLength={200}/></label>
@@ -26,3 +26,4 @@ export function Management({ project, videos, request, reload, onNotice, onBusyC
   </details>)}</div>{videos.length > 0 && !filtered.length && <p role="status">검색 결과가 없습니다. 검색어를 변경해 주세요.</p>}{!videos.length && <p>영상 등록 버튼으로 첫 강의 영상을 추가하세요.</p>}
  </section>;
 }
+
