@@ -8,6 +8,7 @@ import { latestStatus } from '../lib/review-status';
 import { Management } from './Management';
 import { StatusBadge } from './StatusBadge';
 import { ReviewPanel } from './ReviewPanel';
+import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
 import './style.css';
 import './review-studio.css';
 import './responsive.css';
@@ -111,3 +112,4 @@ function App() {
  </div>;
 }
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App/></React.StrictMode>);
+

@@ -11,7 +11,7 @@ await mock.module('@vercel/blob', { namedExports: {
  list: async ({ prefix }: { prefix: string }) => ({ blobs: [...memory.keys()].filter(k => k.startsWith(prefix)).map(pathname => ({ pathname })), hasMore: false }),
  del: async (path: string) => { memory.delete(path); }, head: async () => ({ size: 100 })
 } });
-await mock.module('@vercel/blob/client', { namedExports: { handleUpload: async ({ onBeforeGenerateToken }: { onBeforeGenerateToken: (path: string) => Promise<unknown> }) => onBeforeGenerateToken('media/postech/vid-a.mp4') } });
+await mock.module('@vercel/blob/client', { namedExports: { handleUpload: async ({ body, onBeforeGenerateToken }: { body: { pathname?: string }; onBeforeGenerateToken: (path: string) => Promise<unknown> }) => onBeforeGenerateToken(body.pathname || 'media/postech/vid-a.mp4') } });
 const { handler } = await import('../api/index.ts');
 async function request(action: string, options: { body?: unknown; token?: string; project?: string; video?: string; admin?: boolean; origin?: string } = {}) {
  const q = new URLSearchParams({ action, p: options.project || '', v: options.video || '', token: options.token || '' });
@@ -92,3 +92,18 @@ test('API: 프로젝트·영상·의견·QR 발급 흐름 및 기관 격리', as
 test('API: 업로드는 관리자만 허용한다', async () => {
  assert.equal((await request('upload', { body: {} })).status, 401);
 });
+
+test('API: 관리자 업로드 계약·확장자·기관 확인', async () => {
+ const created = await request('project', { admin: true, body: { name: '업로드 검증 기관', alias: 'upload-qa' } });
+ const project = (await created.json()).id;
+ const allowed = await request('upload', { admin: true, body: { pathname: `media/${project}/upload-a.mp4` } });
+ assert.equal(allowed.status, 200); const contract = await allowed.json();
+ assert.equal(contract.maximumSizeInBytes, 2 * 1024 ** 3); assert.ok(contract.allowedContentTypes.includes('video/mp4')); assert.equal(contract.addRandomSuffix, false);
+ assert.equal((await request('upload', { admin: true, body: { pathname: `media/${project}/upload-a.exe` } })).status, 400);
+ assert.equal((await request('upload', { admin: true, body: { pathname: 'media/missing-project/upload-a.mp4' } })).status, 400);
+});
+test('API: 로그아웃 쿠키와 변조 세션 처리', async () => {
+ const loggedOut = await request('logout', { admin: true, body: {} }); assert.equal(loggedOut.status, 200); assert.match(loggedOut.headers.get('set-cookie')!, /Max-Age=0/);
+ const response = await handler(new Request('https://qa.example/api?action=data', { headers: { cookie: 'qa_session=tampered' } })); assert.equal(response.status, 401);
+});
+
