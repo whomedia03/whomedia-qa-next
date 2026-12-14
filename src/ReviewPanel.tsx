@@ -99,7 +99,7 @@ export function ReviewPanel({ video, reviews, mediaUrl, onClose, onSave, onCopyL
               onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)}
               onRateChange={e => setSpeed(e.currentTarget.playbackRate)}
               onError={() => setMediaError('영상 재생에 실패했습니다. 링크 유효기간과 파일 형식을 확인해 주세요.')}/>
-            <div className="studio-chips"><span className="studio-title-chip"><i/>{video.title}</span><StatusBadge status={currentStatus} className="studio-state-chip"/></div>
+
           </div>
           <div className="studio-transport">
             <input className="studio-scrubber" type="range" aria-label="영상 재생 위치" min={0} max={duration || .01} step={.1} value={Math.min(time, duration || 0)} onChange={e => seek(Number(e.target.value))} disabled={!duration}/>
