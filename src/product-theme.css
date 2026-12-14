@@ -132,3 +132,12 @@ td { padding:23px 24px; font-size:13px; color:#536176; border-bottom:1px solid #
  .welcome { padding:0 22px; }.welcome-nav { padding:20px 0; }.welcome-nav>.brand { padding:16px 20px; }.welcome-grid { grid-template-columns:1fr; padding:44px 0; gap:36px; min-height:auto; }.welcome-grid h1 { font-size:37px; letter-spacing:-1.5px; }.welcome-grid>section>p { font-size:15px; }.welcome-features { margin-top:22px; gap:14px; font-size:12px; }.login-card { padding:28px 22px; }.welcome footer { font-size:11px; }
 }
 @media(forced-colors:active) { [aria-pressed=true],[aria-current=page],[aria-selected=true] { outline:2px solid Highlight; }.status { border-color:CanvasText; } }
+/* Component-level rules override the original structural stylesheet. */
+.topbar button,.topbar .refresh-data { background:#fff; color:#536176; border:1px solid #cbd3df; }
+.stat>div>span { color:#536176; }
+.panel-tabs>button.action-download { background:#f1faf4; color:#166534; border:1px solid #7ba889; }
+.row-actions button.action-share { background:#fff; color:#26354c; border:1px solid #aab7c9; }
+.row-actions button.action-danger { background:#fff5f5; color:#b91c1c; border:1px solid #d99a9a; }
+.row-actions .row-action-text { color:inherit; }
+.studio-review .studio-label input::placeholder,.studio-review .studio-label textarea::placeholder { color:#65748a; opacity:1; }
+.studio-state-chip.approved svg,.studio-state-chip.pending svg,.studio-state-chip.changes svg { color:inherit; }
