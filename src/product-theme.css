@@ -71,11 +71,11 @@ td { padding:23px 24px; font-size:15px; color:#536176; border-bottom:1px solid #
 .video-title strong { display:block; color:#172033; font-size:16px; font-weight:700; margin-bottom:5px; text-decoration:none; }.video-title small { color:#65748a; font-size:13px; max-width:250px; }
 .video-thumb { background:#f0f0f0; color:#405f8d; border:1px solid #dbe3ef; border-radius:10px; width:46px; height:46px; flex-shrink:0; }
 .row-actions { display:flex; gap:7px; flex-wrap:wrap; }.row-actions button { min-height:34px; padding:7px 9px; font-size:14px; }.row-action-text { font-size:14px; }
-.status,.studio-state-chip { display:inline-flex; align-items:center; gap:6px; padding:6px 9px; font-size:14px; line-height:1.35; font-weight:700; border-radius:6px; white-space:nowrap; }
-.status-symbol { display:inline-flex; flex:none; }.status.approved,.studio-state-chip.approved { background:#166534; color:#fff; border:1px solid #166534; }
-.status.changes,.studio-state-chip.changes { background:#b91c1c; color:#fff; border:1px solid #b91c1c; }
-.status.pending,.studio-state-chip.pending { background:#facc15; color:#171717; border:1px solid #99721c; }
-.status.comment { background:#fff; color:#172033; border:1px solid #536176; }
+.status,.studio-review .status,.studio-state-chip { display:inline-flex; align-items:center; gap:6px; padding:6px 9px; font-size:14px; line-height:1.35; font-weight:700; border-radius:6px; white-space:nowrap; }
+.status-symbol { display:inline-flex; flex:none; }.status.approved,.studio-review .status.approved,.studio-state-chip.approved { background:#166534; color:#fff; border:1px solid #166534; }
+.status.changes,.studio-review .status.changes,.studio-state-chip.changes { background:#b91c1c; color:#fff; border:1px solid #b91c1c; }
+.status.pending,.studio-review .status.pending,.studio-state-chip.pending { background:#facc15; color:#171717; border:1px solid #99721c; }
+.status.comment,.studio-review .status.comment { background:#fff; color:#172033; border:1px solid #536176; }
 .panel-footer { background:#fff; border-top:0; padding:17px 24px; font-size:14px; color:#65748a; }
 .main-shell>footer { max-width:1560px; margin:auto; padding:0 48px 30px; color:#65748a; font-size:13px; }
 .empty { background:#fff; padding:70px 24px; min-height:300px; }.empty h3 { font-size:20px; font-weight:700; }.empty p { font-size:16px; color:#65748a; }
