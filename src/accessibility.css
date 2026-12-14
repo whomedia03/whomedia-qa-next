@@ -42,3 +42,4 @@
 .app .row-actions { flex-wrap:wrap; }
 @media(max-width:800px) { .app .sidebar .project-item { max-width:100%; }.app .studio-review .studio-status-actions button { min-height:64px; }.app .row-actions button { min-height:44px; }.current-marker { margin-left:6px; } }
 @media(forced-colors:active) { .app .studio-status-actions button.selected,.app [aria-current=page],.app [aria-pressed=true],.app [aria-selected=true] { outline:3px solid Highlight; }.app .status { border-color:CanvasText; } }
+.app .studio-review .studio-label input,.app .studio-review .studio-label textarea { border-color:var(--a11y-line); } .app .studio-review .studio-status-actions button svg { color:inherit; }
