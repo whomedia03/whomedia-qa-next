@@ -21,6 +21,7 @@ import './viewport-theme.css';
 import './review-viewport.css';
 import './integrated-dashboard.css';
 import './management-home.css';
+import './reference-dashboard.css';
 
 const params = new URLSearchParams(location.search);
 const adminRoute = location.pathname === '/admin';
